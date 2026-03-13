@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrea González Morales — Técnica en Radioterapia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #028090;
+    --seafoam: #02C39A;
+    --night:   #0A1628;
+    --ink:     #1a2a3a;
+    --mist:    #E8F4F6;
+    --white:   #FAFCFD;
+    --gold:    #C8A96E;
+    --mid:     #4a6572;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(2,128,144,0.3);
+  }
+  nav .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 300; letter-spacing: 0.08em;
+    color: var(--white); text-decoration: none;
+  }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.65);
+    transition: color .3s;
+  }
+  nav ul a:hover { color: var(--seafoam); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--night);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(2,195,154,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 60% at 20% 80%, rgba(2,128,144,0.12) 0%, transparent 60%);
+  }
+  .hero-text {
+    padding: 8rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--seafoam); margin-bottom: 1.5rem;
+    border-left: 2px solid var(--seafoam); padding-left: 0.8rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.6); margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-bottom: 3rem;
+  }
+  .stat-block { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--seafoam);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 0.3rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--teal); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background .3s, transform .2s;
+  }
+  .hero-cta:hover { background: var(--seafoam); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative; height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(2,128,144,0.15) 0%, transparent 50%, rgba(2,195,154,0.08) 100%);
+  }
+  .dna-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(2,195,154,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2,195,154,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift {
+    0%   { transform: translate(0,0); }
+    100% { transform: translate(40px,40px); }
+  }
+  .atom-ring {
+    width: 420px; height: 420px;
+    border: 1px solid rgba(2,195,154,0.2);
+    border-radius: 50%;
+    position: absolute;
+    animation: spin 30s linear infinite;
+  }
+  .atom-ring:nth-child(2) { width: 300px; height: 300px; animation-duration: 20s; animation-direction: reverse; border-color: rgba(2,128,144,0.25); }
+  .atom-ring:nth-child(3) { width: 180px; height: 180px; animation-duration: 12s; border-color: rgba(200,169,110,0.3); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .atom-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--seafoam);
+    position: absolute; top: 50%; left: -4px;
+    transform: translateY(-50%);
+    box-shadow: 0 0 12px var(--seafoam);
+  }
+  .center-icon {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: rgba(255,255,255,0.08);
+    font-style: italic; user-select: none;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--teal);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; color: var(--night); line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PERFIL ── */
+  .perfil-section { background: var(--mist); }
+  .perfil-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+  .perfil-intro {
+    font-size: 1.15rem; font-weight: 300; color: var(--mid);
+    line-height: 1.75; margin-bottom: 2rem;
+  }
+  .perfil-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--white); border-left: 3px solid var(--teal);
+    border-radius: 0 4px 4px 0;
+  }
+  .highlight-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .highlight-text { font-size: 0.88rem; color: var(--ink); line-height: 1.5; }
+  .highlight-text strong { display: block; font-weight: 500; margin-bottom: 0.2rem; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 140px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--teal), var(--seafoam));
+  }
+  .tl-item { display: flex; gap: 2.5rem; margin-bottom: 3rem; align-items: flex-start; }
+  .tl-date {
+    width: 120px; flex-shrink: 0; text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--teal); font-weight: 600;
+    padding-top: 0.2rem;
+  }
+  .tl-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--teal);
+    flex-shrink: 0; margin-top: 0.4rem;
+    position: relative; z-index: 1;
+  }
+  .tl-content { flex: 1; }
+  .tl-inst {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--seafoam); margin-bottom: 0.3rem;
+  }
+  .tl-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--night);
+    margin-bottom: 0.5rem;
+  }
+  .tl-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.25rem 0.7rem;
+    border: 1px solid rgba(2,128,144,0.35); color: var(--teal);
+    border-radius: 2px; letter-spacing: 0.05em;
+  }
+
+  /* ── HABILIDADES ── */
+  .skills-section { background: var(--night); }
+  .skills-section .section-tag { color: var(--seafoam); }
+  .skills-section .section-tag::before { background: var(--seafoam); }
+  .skills-section .section-title { color: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(2,195,154,0.15);
+    padding: 2rem 1.5rem; border-radius: 4px;
+    transition: border-color .3s, background .3s;
+  }
+  .skill-card:hover { border-color: var(--seafoam); background: rgba(2,195,154,0.06); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-name {
+    font-size: 0.82rem; font-weight: 500; color: var(--white);
+    margin-bottom: 0.5rem; letter-spacing: 0.03em;
+  }
+  .skill-detail { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+  .skill-level {
+    display: flex; gap: 4px; margin-top: 1rem;
+  }
+  .level-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .level-dot.active { background: var(--seafoam); }
+
+  /* ── CERTIFICACIONES ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .cert-card {
+    padding: 1.5rem; border: 1px solid rgba(2,128,144,0.2);
+    border-radius: 4px; position: relative; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cert-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(2,128,144,0.1); }
+  .cert-card::before {
+    content: '✓'; position: absolute; top: 1rem; right: 1rem;
+    font-size: 1rem; color: var(--seafoam);
+  }
+  .cert-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: rgba(2,128,144,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 500; color: var(--night); margin-bottom: 0.3rem; }
+  .cert-org { font-size: 0.76rem; color: var(--mid); }
+
+  /* ── IDIOMAS & HOSPITALES ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .lang-item {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1rem 0; border-bottom: 1px solid rgba(2,128,144,0.1);
+  }
+  .lang-flag { font-size: 1.6rem; }
+  .lang-name { font-weight: 500; font-size: 0.92rem; }
+  .lang-level {
+    font-size: 0.76rem; color: var(--teal);
+    background: rgba(2,128,144,0.08);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    margin-left: auto;
+  }
+  .hospital-card {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.5rem; margin-bottom: 1rem;
+    background: var(--mist); border-left: 4px solid var(--teal);
+    border-radius: 0 4px 4px 0;
+  }
+  .hospital-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .hospital-name { font-weight: 500; font-size: 0.9rem; }
+  .hospital-sub { font-size: 0.78rem; color: var(--mid); }
+  .hospital-badge {
+    margin-left: auto; font-size: 0.68rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--seafoam);
+    background: rgba(2,195,154,0.1); padding: 0.2rem 0.6rem; border-radius: 2px;
+  }
+
+  /* ── ACTITUDES ── */
+  .actitudes-section { background: var(--mist); }
+  .attitudes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .attitude-pill {
+    padding: 1.2rem 1rem; text-align: center;
+    background: var(--white); border: 1px solid rgba(2,128,144,0.15);
+    border-radius: 4px; font-size: 0.82rem; color: var(--ink);
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .attitude-pill:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .attitude-emoji { font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+
+  /* ── CONTACTO ── */
+  .contact-section { background: var(--night); text-align: center; }
+  .contact-section .section-tag { justify-content: center; }
+  .contact-section .section-tag::before { display: none; }
+  .contact-section .section-title { color: var(--white); text-align: center; }
+  .contact-tagline {
+    font-size: 1rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+  .contact-cards {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .contact-card {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 1.8rem;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(2,195,154,0.2);
+    border-radius: 4px; color: rgba(255,255,255,0.7);
+    text-decoration: none; font-size: 0.88rem;
+    transition: border-color .3s, background .3s;
+  }
+  .contact-card:hover { border-color: var(--seafoam); background: rgba(2,195,154,0.08); color: var(--white); }
+  .contact-card span { font-size: 1.1rem; }
+
+  .outro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; font-weight: 300;
+    color: rgba(255,255,255,0.25);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem; margin-top: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f1a; padding: 1.5rem 2rem;
+    text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 7rem 2rem 4rem; }
+    .perfil-grid, .two-col { grid-template-columns: 1fr; }
+    .skills-grid, .certs-grid { grid-template-columns: 1fr 1fr; }
+    .attitudes-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 0; }
+    .tl-item { flex-direction: column; padding-left: 1.5rem; }
+    .tl-date { width: auto; text-align: left; }
+    .tl-dot { position: absolute; left: -5px; }
+    nav { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="brand">Andrea González M.</a>
+  <ul>
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#certificaciones">Certificaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Candidata a Técnica en Radioterapia</p>
+    <h1 class="hero-name">Andrea González<br>Morales</h1>
+    <p class="hero-title">Licenciada en Radioterapia · Oncología Radioterápica de Alta Especialidad<br>FUCAM · Hospital Juárez de México · Hospital General de México</p>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Años UNAM</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Certificaciones</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Año FUCAM activa</div>
+      </div>
+    </div>
+    <a href="#contacto" class="hero-cta">Hablemos → </a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-pattern"></div>
+    <div class="dna-grid"></div>
+    <div class="atom-ring"><div class="atom-dot"></div></div>
+    <div class="atom-ring"><div class="atom-dot"></div></div>
+    <div class="atom-ring"><div class="atom-dot"></div></div>
+    <div class="center-icon">Rt</div>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section id="perfil" class="perfil-section">
+  <div class="container">
+    <p class="section-tag fade-up">Quién soy</p>
+    <h2 class="section-title fade-up">Perfil Profesional</h2>
+    <div class="perfil-grid fade-up">
+      <div>
+        <p class="perfil-intro">Profesional de la salud con formación en imagenología y radioterapia oncológica. Experiencia en equipos de alta tecnología, protocolos oncológicos y atención humana al paciente oncológico. Comprometida con la ética y el trabajo multidisciplinario.</p>
+        <p style="font-size:0.88rem; color:var(--mid); line-height:1.7;">El cáncer es la segunda causa de muerte en México. Los servicios de radioterapia de alta especialidad demandan técnicas con formación sólida, certificaciones vigentes, dominio técnico y trato humano. Esa brecha es exactamente lo que vengo a llenar.</p>
+      </div>
+      <div class="perfil-highlights">
+        <div class="highlight-item">
+          <span class="highlight-icon">🎓</span>
+          <div class="highlight-text"><strong>UNAM — Mención Honorífica</strong>Titulada con distinción en Imagenología y Radioterapia Oncológica</div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">⚡</span>
+          <div class="highlight-text"><strong>Varian TrueBeam</strong>Experiencia activa en acelerador lineal de alta tecnología</div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">📋</span>
+          <div class="highlight-text"><strong>6 Certificaciones vigentes</strong>Protección radiológica, RCP, NOMs y más</div>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-icon">🌐</span>
+          <div class="highlight-text"><strong>Inglés Médico B2</strong>Lectura de protocolos internacionales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion">
+  <div class="container">
+    <p class="section-tag fade-up">Trayectoria académica y clínica</p>
+    <h2 class="section-title fade-up">Formación y Experiencia</h2>
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-date">2020–2024</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-inst">UNAM — Universidad Nacional Autónoma de México</p>
+          <h3 class="tl-role">Licenciatura en Imagenología y Radioterapia</h3>
+          <p class="tl-desc">Especialidad curricular en Radioterapia Oncológica. Titulada con Mención Honorífica. Prácticas hospitalarias con rotación en radioterapia.</p>
+          <div class="tl-tags">
+            <span class="tag">Mención Honorífica</span>
+            <span class="tag">Radioterapia Oncológica</span>
+            <span class="tag">Rotación hospitalaria</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024–2025</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-inst">Hospital General de México (HGM)</p>
+          <h3 class="tl-role">Servicio Social — Unidad de Radioterapia</h3>
+          <p class="tl-desc">Operación de acelerador lineal Varian TrueBeam. Posicionamiento de pacientes oncológicos. Apoyo en simulación CT y planeación dosimétrica.</p>
+          <div class="tl-tags">
+            <span class="tag">Varian TrueBeam</span>
+            <span class="tag">Simulación CT</span>
+            <span class="tag">Dosimetría</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2025 →</div>
+        <div class="tl-dot" style="border-color:var(--seafoam);"></div>
+        <div class="tl-content">
+          <p class="tl-inst" style="color:var(--seafoam);">FUCAM — Fundación de Cancerología A.C.</p>
+          <h3 class="tl-role">Técnica en Radioterapia <span style="font-size:0.8rem;color:var(--seafoam);">● Activa</span></h3>
+          <p class="tl-desc">Operación y control de calidad del acelerador lineal. Seguimiento de protocolos IMRT, VMAT y SBRT. Coordinación con física médica y oncólogos radioterapeutas. Atención humana y empática al paciente oncológico.</p>
+          <div class="tl-tags">
+            <span class="tag">IMRT</span>
+            <span class="tag">VMAT</span>
+            <span class="tag">SBRT</span>
+            <span class="tag">Control de calidad</span>
+            <span class="tag">Expedientes digitales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="skills-section">
+  <div class="container">
+    <p class="section-tag fade-up">Dominio técnico</p>
+    <h2 class="section-title fade-up">Habilidades Técnicas</h2>
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Acelerador Lineal</div>
+        <div class="skill-detail">Varian TrueBeam — operación, control de calidad y protocolos avanzados</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Simulador CT Oncológico</div>
+        <div class="skill-detail">Preparación, posicionamiento y adquisición de imágenes para planeación</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📐</div>
+        <div class="skill-name">Dosimetría Clínica</div>
+        <div class="skill-detail">Planeación IMRT / VMAT / SBRT — verificación de dosis y QA</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧍</div>
+        <div class="skill-name">Posicionamiento de Paciente</div>
+        <div class="skill-detail">Inmovilización, alineación láser y verificación con imagen portal</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☢️</div>
+        <div class="skill-name">Protección Radiológica</div>
+        <div class="skill-detail">Certificada CNSNS / ININ — normatividad y seguridad hospitalaria</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Atención al Paciente</div>
+        <div class="skill-detail">Empatía y calidez en entorno oncológico de alta complejidad emocional</div>
+        <div class="skill-level">
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div><div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section id="certificaciones">
+  <div class="container">
+    <p class="section-tag fade-up">Documentación técnica vigente</p>
+    <h2 class="section-title fade-up">Certificaciones y Cursos</h2>
+    <div class="certs-grid fade-up">
+      <div class="cert-card">
+        <div class="cert-year">2023</div>
+        <div class="cert-name">Protección Radiológica</div>
+        <div class="cert-org">ININ / CNSNS</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-year">2023</div>
+        <div class="cert-name">Seguridad del Paciente Oncológico</div>
+        <div class="cert-org">Secretaría de Salud</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-year">2024</div>
+        <div class="cert-name">Soporte Vital Básico (RCP)</div>
+        <div class="cert-org">Cruz Roja Mexicana</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-year">2024</div>
+        <div class="cert-name">NOM-001-NUCL y NOMs Radioterapia</div>
+        <div class="cert-org">Normatividad oficial mexicana</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-year">2024</div>
+        <div class="cert-name">Inglés Médico Nivel B2</div>
+        <div class="cert-org">UNAM / CELE</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-year">2025</div>
+        <div class="cert-name">Dosimetría Clínica</div>
+        <div class="cert-org">AMFM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDIOMAS & HOSPITALES -->
+<section>
+  <div class="container">
+    <div class="two-col fade-up">
+      <div>
+        <p class="section-tag">Idiomas</p>
+        <h2 class="section-title" style="font-size:2rem; margin-bottom:1.5rem;">Comunicación<br>Internacional</h2>
+        <div class="lang-item">
+          <span class="lang-flag">🇬🇧</span>
+          <div>
+            <div class="lang-name">Inglés Médico</div>
+            <div style="font-size:0.76rem;color:var(--mid);">Protocolos, manuales y artículos científicos</div>
+          </div>
+          <span class="lang-level">B2</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-flag">🇧🇷</span>
+          <div>
+            <div class="lang-name">Portugués</div>
+            <div style="font-size:0.76rem;color:var(--mid);">Congresos y publicaciones latinoamericanas</div>
+          </div>
+          <span class="lang-level">Básico-Intermedio</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-flag">🇲🇽</span>
+          <div>
+            <div class="lang-name">Español</div>
+            <div style="font-size:0.76rem;color:var(--mid);">Comunicación clínica y atención al paciente</div>
+          </div>
+          <span class="lang-level">Nativo</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-tag">Hospitales objetivo</p>
+        <h2 class="section-title" style="font-size:2rem; margin-bottom:1.5rem;">Centros de<br>Alta Especialidad</h2>
+        <div class="hospital-card">
+          <div class="hospital-icon">F</div>
+          <div>
+            <div class="hospital-name">FUCAM</div>
+            <div class="hospital-sub">Fundación de Cancerología A.C.</div>
+          </div>
+          <span class="hospital-badge">● Activa</span>
+        </div>
+        <div class="hospital-card">
+          <div class="hospital-icon" style="background:var(--mid);">H</div>
+          <div>
+            <div class="hospital-name">Hospital Juárez de México</div>
+            <div class="hospital-sub">Centro de referencia oncológica nacional</div>
+          </div>
+        </div>
+        <div class="hospital-card">
+          <div class="hospital-icon" style="background:var(--mid);">H</div>
+          <div>
+            <div class="hospital-name">Hospital General de México</div>
+            <div class="hospital-sub">Servicio social completado con éxito</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTITUDES -->
+<section class="actitudes-section">
+  <div class="container">
+    <p class="section-tag fade-up">El perfil humano que buscan</p>
+    <h2 class="section-title fade-up">Actitudes y Competencias</h2>
+    <div class="attitudes-grid fade-up">
+      <div class="attitude-pill"><span class="attitude-emoji">⚖️</span>Responsabilidad y ética profesional</div>
+      <div class="attitude-pill"><span class="attitude-emoji">💙</span>Empatía y calidez humana</div>
+      <div class="attitude-pill"><span class="attitude-emoji">🧘</span>Temple emocional</div>
+      <div class="attitude-pill"><span class="attitude-emoji">💪</span>Trabajo bajo presión</div>
+      <div class="attitude-pill"><span class="attitude-emoji">🎯</span>Precisión técnica</div>
+      <div class="attitude-pill"><span class="attitude-emoji">🤝</span>Trabajo en equipo</div>
+      <div class="attitude-pill"><span class="attitude-emoji">📅</span>Organización y planificación</div>
+      <div class="attitude-pill"><span class="attitude-emoji">💬</span>Comunicación asertiva</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact-section">
+  <div class="container">
+    <p class="section-tag">¿Hablamos?</p>
+    <h2 class="section-title">Estoy lista.<br>¿Cuándo empezamos?</h2>
+    <p class="contact-tagline">Formación sólida · Certificaciones vigentes · Vocación de servicio · Comprometida con su equipo</p>
+    <div class="contact-cards">
+      <a href="mailto:andrea.gonzalez@email.com" class="contact-card">
+        <span>✉️</span> andrea.gonzalez@email.com
+      </a>
+      <a href="tel:5512345678" class="contact-card">
+        <span>📱</span> 55 1234 5678
+      </a>
+      <div class="contact-card">
+        <span>📍</span> Ciudad de México, CDMX
+      </div>
+      <div class="contact-card">
+        <span>🎓</span> Cédula: XXXXXXXX
+      </div>
+    </div>
+    <p class="outro">Licenciada en Radioterapia · UNAM · Mención Honorífica</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Andrea González Morales · Licenciada en Radioterapia · Ciudad de México
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
